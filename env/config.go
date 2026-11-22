@@ -13,7 +13,7 @@ import (
 // Please note that the target must be a pointer to a struct.
 func PopulateFromEnv(target any) error {
 	r := reflect.TypeOf(target)
-	if r.Kind() != reflect.Ptr {
+	if r.Kind() != reflect.Pointer {
 		return errors.New("target must be a pointer")
 	}
 	r = r.Elem()

@@ -23,7 +23,7 @@ func QueryRows(db *sql.DB, query string, args ...any) PartialQuery {
 		if err != nil {
 			return err
 		}
-		defer rows.Close()
+		defer func() { _ = rows.Close() }()
 		for rows.Next() {
 			err = row(rows.Scan)
 			if err != nil {
@@ -42,7 +42,7 @@ func QueryRowsContext(ctx context.Context, db *sql.DB, query string, args ...any
 		if err != nil {
 			return err
 		}
-		defer rows.Close()
+		defer func() { _ = rows.Close() }()
 		for rows.Next() {
 			err = row(rows.Scan)
 			if err != nil {
