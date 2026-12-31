@@ -9,7 +9,7 @@ require (
 	github.com/mitchellh/mapstructure v1.5.0
 	golang.org/x/sync v0.25.0
 	gotest.tools/v3 v3.5.2
-	k8s.io/utils v0.0.0-20261023123148-ca04ba58ecab
+	k8s.io/utils v0.0.0-20261228143213-df350c747765
 )
 
 require (
